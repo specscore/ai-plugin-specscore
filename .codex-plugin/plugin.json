@@ -1,9 +1,9 @@
 {
   "name": "specscore",
   "version": "0.0.9",
-  "description": "SpecScore CLI plugin: skills that teach AI agents how to use the specscore CLI for spec navigation, linting, and lifecycle operations.",
+  "description": "SpecsCore CLI plugin: skills that teach AI agents how to use the specscore CLI for spec navigation, linting, and lifecycle operations.",
   "author": {
-    "name": "SpecScore",
+    "name": "SpecsCore",
     "url": "https://specscore.md"
   },
   "homepage": "https://github.com/specscore/ai-plugin-specscore",
@@ -26,10 +26,10 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "SpecScore",
-    "shortDescription": "SpecScore CLI skills for Codex.",
-    "longDescription": "SpecScore teaches Codex how to use the specscore CLI for spec navigation, linting, artifact lifecycle operations, and code-to-spec checks.",
-    "developerName": "SpecScore",
+    "displayName": "SpecsCore",
+    "shortDescription": "SpecsCore CLI skills for Codex.",
+    "longDescription": "SpecsCore teaches Codex how to use the specscore CLI for spec navigation, linting, artifact lifecycle operations, and code-to-spec checks.",
+    "developerName": "SpecsCore",
     "category": "Developer Tools",
     "capabilities": [
       "CLI",
@@ -38,9 +38,9 @@
     ],
     "websiteURL": "https://github.com/specscore/ai-plugin-specscore",
     "defaultPrompt": [
-      "Lint this repo's SpecScore specs.",
+      "Lint this repo's SpecsCore specs.",
       "Show install options for specscore CLI.",
-      "List the SpecScore features in this repo."
+      "List the SpecsCore features in this repo."
     ],
     "brandColor": "#2563EB"
   }
