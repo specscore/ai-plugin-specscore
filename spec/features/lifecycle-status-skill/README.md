@@ -5,7 +5,7 @@ status: Stable
 
 # Feature: Lifecycle Status Skill
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/ai-plugin-specscore/spec/features/lifecycle-status-skill?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/ai-plugin-specscore/spec/features/lifecycle-status-skill?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/ai-plugin-specscore/spec/features/lifecycle-status-skill?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/ai-plugin-specscore/spec/features/lifecycle-status-skill?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/ai-plugin-specscore/spec/features/lifecycle-status-skill?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/ai-plugin-specscore/spec/features/lifecycle-status-skill?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/ai-plugin-specscore/spec/features/lifecycle-status-skill?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/ai-plugin-specscore/spec/features/lifecycle-status-skill?op=request-change) |
 **Status:** Stable
 **Date:** 2026-05-19
 **Owner:** alexander.trakhimenok@gmail.com
@@ -14,7 +14,7 @@ status: Stable
 
 ## Summary
 
-A dedicated Claude Code skill — `specscore:change-status` — that wraps `specscore feature change-status`, `specscore idea change-status`, and `specscore task change-status` behind one entry point and explicitly advertises itself as the canonical route whenever an AI agent needs to change the lifecycle status of any SpecScore artifact. Serves AI agents executing methodology workflows (`/specify`, `/plan`, `/implement`) that need to transition Feature, Idea, or Task statuses without falling back to direct file edits — and, for the Task kind, to record implementation-commit provenance at completion.
+A dedicated Claude Code skill — `specscore:change-status` — that wraps `specscore feature change-status`, `specscore idea change-status`, and `specscore task change-status` behind one entry point and explicitly advertises itself as the canonical route whenever an AI agent needs to change the lifecycle status of any SpecsCore artifact. Serves AI agents executing methodology workflows (`/specify`, `/plan`, `/implement`) that need to transition Feature, Idea, or Task statuses without falling back to direct file edits — and, for the Task kind, to record implementation-commit provenance at completion.
 
 ## Problem
 
@@ -37,7 +37,7 @@ The skill MUST reside at `skills/change-status/SKILL.md` in this plugin reposito
 The skill's YAML frontmatter MUST include:
 
 - `name: change-status`
-- `description:` — a single string that explicitly advertises the skill as the canonical route for transitioning the lifecycle status of any SpecScore artifact (Feature, Idea, and Task today; extensible to additional kinds later). The description MUST name the action vocabulary an agent is likely to reason in — "change status", "transition", "approve", "archive", "deprecate", "mark stable", "complete a task" — and MUST name the `Feature`, `Idea`, and `Task` artifact kinds so retrieval ranks for any.
+- `description:` — a single string that explicitly advertises the skill as the canonical route for transitioning the lifecycle status of any SpecsCore artifact (Feature, Idea, and Task today; extensible to additional kinds later). The description MUST name the action vocabulary an agent is likely to reason in — "change status", "transition", "approve", "archive", "deprecate", "mark stable", "complete a task" — and MUST name the `Feature`, `Idea`, and `Task` artifact kinds so retrieval ranks for any.
 - `user-invocable: true` — so users can also trigger the skill directly via `/specscore:change-status`.
 
 #### REQ: description-trigger-coverage
