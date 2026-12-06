@@ -1,6 +1,6 @@
-# SpecScore AI Plugin
+# SpecsCore AI Plugin
 
-AI plugin for [SpecScore](https://specscore.md) — skills that teach AI agents how to use the `specscore` CLI for spec navigation, linting, and lifecycle operations.
+AI plugin for [SpecsCore](https://specscore.md) — skills that teach AI agents how to use the `specscore` CLI for spec navigation, linting, and lifecycle operations.
 
 This repository contains the plugin source. It is installed on top of the [`specscore` CLI](https://github.com/specscore/specscore-cli); the CLI is a prerequisite.
 
@@ -8,7 +8,7 @@ This repository contains the plugin source. It is installed on top of the [`spec
 
 | Directory | Description |
 |---|---|
-| [`skills/`](skills/README.md) | Agent skills — one per SpecScore CLI resource group, progressively loaded per-verb |
+| [`skills/`](skills/README.md) | Agent skills — one per SpecsCore CLI resource group, progressively loaded per-verb |
 | [`.claude-plugin/`](.claude-plugin/plugin.json) | Claude Code plugin manifest |
 | [`.codex-plugin/`](.codex-plugin/plugin.json) | Codex plugin manifest |
 | [`gemini-extension.json`](gemini-extension.json) | Gemini CLI extension manifest |
@@ -20,7 +20,7 @@ The same `skills/<name>/SKILL.md` payload is shared across all agents — only t
 
 ### Claude Code
 
-Via the [SpecScore AI marketplace](https://github.com/specscore/ai-marketplace):
+Via the [SpecsCore AI marketplace](https://github.com/specscore/ai-marketplace):
 
 ```
 /plugin marketplace add specscore/ai-marketplace

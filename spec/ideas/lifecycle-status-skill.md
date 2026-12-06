@@ -14,7 +14,7 @@ status: Implemented
 
 ## Problem Statement
 
-How might we make `specscore feature change-status` and `specscore idea change-status` the obvious path for an AI agent that needs to transition a SpecScore artifact's lifecycle status, instead of letting agents fall back to direct file edits plus `specscore spec lint --fix`?
+How might we make `specscore feature change-status` and `specscore idea change-status` the obvious path for an AI agent that needs to transition a SpecsCore artifact's lifecycle status, instead of letting agents fall back to direct file edits plus `specscore spec lint --fix`?
 
 ## Context
 
@@ -28,7 +28,7 @@ Related artifacts:
 
 ## Recommended Direction
 
-Add a single dedicated skill — `specscore:change-status` — that wraps both `specscore feature change-status` and `specscore idea change-status` behind one entry point. The skill's `description` frontmatter explicitly advertises that whenever an AI agent needs to change the lifecycle status of any SpecScore artifact (Feature or Idea today; more kinds later), this skill is the canonical route.
+Add a single dedicated skill — `specscore:change-status` — that wraps both `specscore feature change-status` and `specscore idea change-status` behind one entry point. The skill's `description` frontmatter explicitly advertises that whenever an AI agent needs to change the lifecycle status of any SpecsCore artifact (Feature or Idea today; more kinds later), this skill is the canonical route.
 
 The skill dispatches by kind: it asks the agent which artifact kind is being transitioned, validates the target status is a legal transition for that kind, runs the matching CLI verb, then reports the resulting `<from> → <to>` diff. The existing `specscore:feature` and `specscore:idea` skills keep their `change-status` reference docs as deep-links from the verb table — navigation-flow users (who started by listing features) still discover the verb in context.
 
@@ -62,7 +62,7 @@ One new skill at `skills/change-status/SKILL.md` whose `description` frontmatter
 | Should-be-true | Keeping the deep-link references in `skills/feature` and `skills/idea` does not cause double-retrieval problems (both the dedicated skill and the parent skill scoring high). | Observe retrieval rankings on representative prompts; if the parent skills out-rank the dedicated one, soften their `description` strings to de-emphasize change-status. |
 | Might-be-true | The same skill will scale cleanly to Task and Plan kinds when those CLI verbs ship, by adding another reference file under `references/` and one line to the dispatch table. | Defer until those kinds exist; revisit the skill shape at that point. |
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** [`lifecycle-status-skill`](../features/lifecycle-status-skill/README.md) — the dedicated skill artifact, its trigger description, dispatch behavior, CLI pre-flight, and exit-code translation.
 - **Existing Features affected:** none in this repo yet (the existing `specscore:feature` and `specscore:idea` skills are unaffected; their `change-status` references stay).

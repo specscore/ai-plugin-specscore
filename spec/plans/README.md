@@ -4,7 +4,7 @@ format: https://specscore.md/plans-index-specification
 
 # Plans
 
-Index of SpecScore Plan artifacts. Each Plan decomposes a single source Feature into an ordered, AC-mapped task list.
+Index of SpecsCore Plan artifacts. Each Plan decomposes a single source Feature into an ordered, AC-mapped task list.
 
 | Plan | Source Feature | Status | Date |
 |---|---|---|---|
