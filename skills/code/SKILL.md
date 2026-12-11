@@ -1,7 +1,7 @@
 ---
 name: specscore-code
 description: |
-  Query source-code → SpecsCore relationships. Reads `specscore:` annotations and bare `https://specscore.md/...` URLs from comments and reports the features, plans, or docs source files depend on. Use for impact analysis or code-to-spec traceability.
+  Query source-code → SpecsCore relationships. Reads `specscore:` annotations and bare `https://specscore.org/...` URLs from comments and reports the features, plans, or docs source files depend on; with `--check`, validates the Feature citations offline as a CI gate. Use for impact analysis, code-to-spec traceability, or checking that cited Features, REQs and ACs exist.
 user-invocable: true
 ---
 
@@ -32,6 +32,7 @@ Do not proceed with the original command until `specscore --version` succeeds.
 | You need to… | Read |
 |---|---|
 | List the SpecsCore resources that source files depend on | [references/deps.md](references/deps.md) |
+| Check offline that every Feature, REQ and AC the code cites exists (`code deps --check`) | [references/deps.md](references/deps.md) |
 
 ## Scope of this group
 
@@ -39,4 +40,4 @@ Commands under `specscore code` are **read-only**. They never mutate source file
 
 ## Exit codes (shared)
 
-`specscore code` commands share the [SpecsCore CLI exit-code contract](https://github.com/synchestra-io/specscore-cli/blob/main/spec/features/cli/README.md#shared-exit-code-contract). Per-verb specifics in [references/deps.md](references/deps.md).
+`specscore code` commands share the [SpecsCore CLI exit-code contract](https://github.com/specscore/specscore-cli/blob/main/spec/features/cli/README.md#shared-exit-code-contract). Per-verb specifics in [references/deps.md](references/deps.md).

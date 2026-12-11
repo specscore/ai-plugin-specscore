@@ -1,6 +1,6 @@
 # specscore code deps
 
-Scan source files for `specscore:` annotations (typed `implements`, `verifies` and `references` directives, and legacy untyped ones) and bare `https://specscore.md/...` URLs in comments, then list the SpecsCore resources (features, plans, docs) those files depend on. With `--check`, also validate the typed links offline.
+Scan source files for `specscore:` annotations (typed `implements`, `verifies` and `references` directives, and legacy untyped ones) and bare `https://specscore.org/...` URLs in comments, then list the SpecsCore resources (features, plans, docs) those files depend on. With `--check`, also validate the Feature citations offline.
 
 **CLI reference:** [`cli/code/deps`](https://github.com/specscore/specscore-cli/blob/main/spec/features/cli/code/deps/README.md)
 
@@ -27,7 +27,7 @@ specscore code deps \
 |---|---|---|
 | `--path` | No | Double-star glob filtering which source files to scan (e.g., `pkg/**/*.go`, `internal/cli/*.go`). Default `**/*`: inside a git work tree, every file git does not ignore; outside git, every file below the working directory. |
 | `--type` | No | Filter results to one resource type: `feature`, `plan`, or `doc`. Omit to include all types. |
-| `--check` | No | Validate typed links offline: `implements` must target a Feature REQ, `verifies` a Feature AC or REQ, and each `#req:`/`#ac:` fragment must name exactly one heading in the current project or a local `projects:` mirror. Never fetches. |
+| `--check` | No | Validate Feature citations offline, typed or untyped: each cited Feature must exist, `implements` must target a Feature REQ, `verifies` a Feature AC or REQ, and each `#req:`/`#ac:` fragment must name exactly one heading in the current project or a local `projects:` mirror. Plan and Doc citations are listed, not checked. Never fetches. |
 
 ## Exit codes
 
@@ -88,7 +88,7 @@ diff /tmp/before.txt /tmp/after.txt
 - **Nested projects resolve against themselves.** With `--check`, each file's links resolve against the nearest directory above it that has a `specscore.yaml`. A short form (`specscore:feature/<slug>`) is relative to that project; a same-repository URL is relative to the repository root, so a Feature of a project nested at `<dir>` is `<dir>/spec/features/<slug>`.
 - **Two reference forms** are detected and deduplicated per source file:
   1. `specscore:` annotations (defined by the [source-references](https://github.com/specscore/specscore/blob/main/spec/features/source-references/README.md) feature).
-  2. Bare `https://specscore.md/...` URLs in comments.
+  2. Bare `https://specscore.org/...` URLs in comments.
   A reference appearing in both forms in the same file is reported exactly once.
 - **Stable output:** files sorted, references within a file sorted — safe to diff in CI.
 - **No reverse query yet.** "What source files reference *this feature*?" is not provided by `code deps`. Today, use `grep -r 'specscore:'` or [`feature refs`](../../feature/references/refs.md) for the spec-to-spec edge. A `code refs` command is an [open question](https://github.com/specscore/specscore-cli/blob/main/spec/features/cli/code/README.md#open-questions).
