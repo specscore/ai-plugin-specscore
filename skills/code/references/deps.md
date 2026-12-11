@@ -10,7 +10,7 @@ Scan source files for `specscore:` annotations (typed `implements`, `verifies` a
 - **Impact analysis:** Before changing a feature, list the source files that reference it
 - **CI drift detection:** Diff `code deps` output between two commits to spot newly-reference / dropped specs
 - **Onboarding:** A new contributor can follow code → spec without reading every comment by hand
-- **Link gate:** `--check` fails (exit `4`) when a typed link names a REQ or AC that does not exist
+- **Link gate:** `--check` fails (exit `4`) when a Feature citation names a Feature, REQ or AC that does not exist
 
 ## Command
 
@@ -52,7 +52,7 @@ specscore code deps
 specscore code deps --path 'pkg/**/*.go'
 ```
 
-### Check every typed link (CI gate)
+### Check every Feature citation (CI gate)
 
 ```bash
 specscore code deps --check
