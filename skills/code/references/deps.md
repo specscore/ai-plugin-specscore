@@ -8,7 +8,7 @@ Scan source files for `specscore:` annotations (typed `implements`, `verifies` a
 
 - **"What spec does this code implement?"** — the canonical traceability query
 - **Impact analysis:** Before changing a feature, list the source files that reference it
-- **CI drift detection:** Diff `code deps` output between two commits to spot newly-reference / dropped specs
+- **CI drift detection:** Diff `code deps` output between two commits to spot newly-referenced / dropped specs
 - **Onboarding:** A new contributor can follow code → spec without reading every comment by hand
 - **Link gate:** `--check` fails (exit `4`) when a Feature citation names a Feature, REQ or AC that does not exist
 
@@ -33,7 +33,7 @@ specscore code deps \
 
 | Code | Meaning | What to do |
 |---|---|---|
-| `0` | Scan completed (zero or more references reported); with `--check`, every link resolved | Parse the output. |
+| `0` | Scan completed (zero or more references reported); with `--check`, every Feature citation resolved | Parse the output. |
 | `2` | Invalid `--path` or `--type` value, or a positional argument | Check arguments. |
 | `4` | `--check` found invalid citations; diagnostics are sorted by file and reference | Fix the link or the target heading. |
 | `10` | Unexpected I/O failure while scanning | Log and escalate. |
