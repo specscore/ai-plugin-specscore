@@ -8,9 +8,9 @@ Today there is an implicit gap: the plugin README declares the `specscore` CLI a
 
 ## Recommended Direction
 
-Ship a single skill — `/specscore:install` — that wraps the existing `curl -fsSL https://specscore.md/get-cli | sh` installer. Every other skill in the plugin performs a pre-flight `command -v specscore` check; on miss, it emits a single error that references both paths (invoke the install skill, or run the curl command manually). Reject bundling binaries, reject a SessionStart hook, reject a long-lived "doctor" skill.
+Ship a single skill — `/specscore:install` — that wraps the existing `curl -fsSL https://specscore.org/get-cli | sh` installer. Every other skill in the plugin performs a pre-flight `command -v specscore` check; on miss, it emits a single error that references both paths (invoke the install skill, or run the curl command manually). Reject bundling binaries, reject a SessionStart hook, reject a long-lived "doctor" skill.
 
-This direction leans on three assets the project already has: (1) the `get-cli` script at `specscore.md/get-cli` already handles platform detection (darwin/linux/windows × amd64/arm64) by pulling the right GoReleaser archive from GitHub releases — the plugin does not re-solve multi-platform; (2) Claude Code's existing Bash permission prompt *is* the consent UI for agent-executed installers — we do not invent a new one; (3) the CLI guarantees no breaking changes and "always latest" is acceptable (Q5), which collapses the version-enforcement job to nothing and eliminates the need for a doctor skill.
+This direction leans on three assets the project already has: (1) the `get-cli` script at `specscore.org/get-cli` already handles platform detection (darwin/linux/windows × amd64/arm64) by pulling the right GoReleaser archive from GitHub releases — the plugin does not re-solve multi-platform; (2) Claude Code's existing Bash permission prompt *is* the consent UI for agent-executed installers — we do not invent a new one; (3) the CLI guarantees no breaking changes and "always latest" is acceptable (Q5), which collapses the version-enforcement job to nothing and eliminates the need for a doctor skill.
 
 The pattern ports cleanly to sibling plugins (`synchestra-cli` has the same shape): the install skill is three files and is essentially a template with the CLI name swapped.
 
@@ -23,7 +23,7 @@ The pattern ports cleanly to sibling plugins (`synchestra-cli` has the same shap
 ## MVP Scope
 
 **In:**
-- `skills/install/SKILL.md` — single skill, invokes `curl -fsSL https://specscore.md/get-cli | sh` via Bash tool.
+- `skills/install/SKILL.md` — single skill, invokes `curl -fsSL https://specscore.org/get-cli | sh` via Bash tool.
 - Shared pre-flight text used across all skills in the plugin: `command -v specscore` check, and on miss, a two-option error (invoke `/specscore:install` OR run the curl manually). Location TBD (see Open Questions).
 - README update: add a short "First use" paragraph pointing at the install skill, complementing the existing "CLI is a prerequisite" line.
 

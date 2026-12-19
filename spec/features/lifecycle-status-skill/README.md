@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Stable
 ---
 
@@ -70,7 +70,7 @@ This topic covers the runtime contract the skill enforces before invoking any CL
 
 #### REQ: cli-preflight
 
-Before invoking any `specscore` command, the skill MUST verify the CLI is installed via `command -v specscore >/dev/null 2>&1`. On failure (exit `127`), the skill MUST stop and instruct the agent to invoke `/specscore:install` or install directly from `https://specscore.md/install`, matching the pre-flight block already used by `skills/feature/SKILL.md` and `skills/idea/SKILL.md`.
+Before invoking any `specscore` command, the skill MUST verify the CLI is installed via `command -v specscore >/dev/null 2>&1`. On failure (exit `127`), the skill MUST stop and instruct the agent to invoke `/specscore:install` or install directly from `https://specscore.org/install`, matching the pre-flight block already used by `skills/feature/SKILL.md` and `skills/idea/SKILL.md`.
 
 #### REQ: no-fallback-on-cli-failure
 
@@ -210,7 +210,7 @@ The slug naming open question from the Idea is resolved here in favor of `change
 
 **Given** the `specscore` CLI is not installed on `PATH`
 **When** an agent invokes the `specscore:change-status` skill (directly or via the skill matcher)
-**Then** the skill stops before any change-status attempt and the agent's next message instructs the user to install via `/specscore:install` or `https://specscore.md/install`, with no file edits performed.
+**Then** the skill stops before any change-status attempt and the agent's next message instructs the user to install via `/specscore:install` or `https://specscore.org/install`, with no file edits performed.
 
 ### AC: no-silent-fallback (verifies REQ:no-fallback-on-cli-failure)
 
@@ -237,4 +237,4 @@ The slug naming open question from the Idea is resolved here in favor of `change
 - Plan-inline Task addressing: the upstream `task change-status` verb leaves the exact `### Task N:` addressing token an open question; `references/task.md` must track whatever the CLI pins so the skill's examples stay accurate.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

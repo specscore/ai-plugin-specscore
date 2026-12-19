@@ -4,7 +4,7 @@
   "description": "SpecsCore CLI plugin: skills that teach AI agents how to use the specscore CLI for spec navigation, linting, and lifecycle operations.",
   "author": {
     "name": "SpecsCore",
-    "url": "https://specscore.md"
+    "url": "https://specscore.org"
   },
   "homepage": "https://github.com/specscore/ai-plugin-specscore",
   "repository": "https://github.com/specscore/ai-plugin-specscore",
