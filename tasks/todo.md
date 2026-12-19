@@ -8,7 +8,7 @@
 - [ ] Create `skills/install/` directory
 - [ ] Write `SKILL.md` with frontmatter: `name: install`, `description: <one sentence>`, `user-invocable: true`
 - [ ] Body: "When to use" section with 3 trigger conditions
-- [ ] Body: canonical bash block `curl -fsSL https://specscore.md/get-cli | sh`
+- [ ] Body: canonical bash block `curl -fsSL https://specscore.org/get-cli | sh`
 - [ ] Body: exit-code handling (0 → success; non-zero → surface stderr, stop)
 - [ ] Body: idempotency note (re-running is safe)
 - [ ] No `references/` subdirectory

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Implemented
 ---
 
@@ -73,4 +73,4 @@ One new skill at `skills/change-status/SKILL.md` whose `description` frontmatter
 - Should the dedicated skill's slug be `change-status` or `lifecycle-status` in the plugin's `skills/` namespace? `change-status` matches the CLI verb name and the existing reference filename; `lifecycle-status` more directly mirrors the conceptual surface ("lifecycle"). Decision deferred to the Feature spec.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

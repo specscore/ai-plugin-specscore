@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Implemented
 ---
 # Plan: Lifecycle Status Skill Task Kind
@@ -49,4 +49,4 @@ Create the standalone `skills/change-status/references/task.md`: the exact `spec
 None at this time.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

@@ -1,6 +1,6 @@
 # SpecsCore AI Plugin
 
-AI plugin for [SpecsCore](https://specscore.md) — skills that teach AI agents how to use the `specscore` CLI for spec navigation, linting, and lifecycle operations.
+AI plugin for [SpecsCore](https://specscore.org) — skills that teach AI agents how to use the `specscore` CLI for spec navigation, linting, and lifecycle operations.
 
 This repository contains the plugin source. It is installed on top of the [`specscore` CLI](https://github.com/specscore/specscore-cli); the CLI is a prerequisite.
 
@@ -67,7 +67,7 @@ mkdir -p .cursor/skills && cp -R ai-plugin-specscore/skills/* .cursor/skills/
 The `specscore` CLI must be on your `PATH` before any wrapper skill can run. Two options:
 
 - Invoke `specscore:install` inside your AI agent — the [install skill](skills/install/SKILL.md) shows the official installer options.
-- Or run manually in your terminal: `curl -fsSL https://specscore.md/get-cli | sh`.
+- Or run manually in your terminal: `curl -fsSL https://specscore.org/get-cli | sh`.
 
 Verify with `specscore --version`.
 

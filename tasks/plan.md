@@ -4,7 +4,7 @@
 
 ## Overview
 
-Ship `/specscore:install` — a single skill that wraps the existing `curl -fsSL https://specscore.md/get-cli | sh` installer — and document a pre-flight convention that every future CLI-wrapper skill in this plugin will follow. The plan is markdown-only: three files touched, no runtime code, no binary distribution, no hooks. Verification is end-to-end manual install from a clean machine.
+Ship `/specscore:install` — a single skill that wraps the existing `curl -fsSL https://specscore.org/get-cli | sh` installer — and document a pre-flight convention that every future CLI-wrapper skill in this plugin will follow. The plan is markdown-only: three files touched, no runtime code, no binary distribution, no hooks. Verification is end-to-end manual install from a clean machine.
 
 ## Architecture Decisions
 
@@ -49,12 +49,12 @@ Strictly sequential. Each task is single-file, S-sized. No parallelism opportuni
 
 #### Task 1: Write `skills/install/SKILL.md`
 
-**Description:** Create the install skill. Frontmatter declares `name`, `description`, `user-invocable: true`. Body is a short explainer + the single Bash command `curl -fsSL https://specscore.md/get-cli | sh`. Include exit-code interpretation, a "when to use" trigger section, and a note on idempotency (re-running is safe).
+**Description:** Create the install skill. Frontmatter declares `name`, `description`, `user-invocable: true`. Body is a short explainer + the single Bash command `curl -fsSL https://specscore.org/get-cli | sh`. Include exit-code interpretation, a "when to use" trigger section, and a note on idempotency (re-running is safe).
 
 **Acceptance criteria:**
 - [ ] File exists at `skills/install/SKILL.md` with valid frontmatter (`name`, `description`, `user-invocable: true`).
 - [ ] Frontmatter `description` names the one user-facing outcome ("install the `specscore` CLI") in a single sentence that Claude's auto-invoke can match on.
-- [ ] Body contains exactly one bash command block (`curl -fsSL https://specscore.md/get-cli | sh`) — the canonical command, no variants.
+- [ ] Body contains exactly one bash command block (`curl -fsSL https://specscore.org/get-cli | sh`) — the canonical command, no variants.
 - [ ] "When to use" section lists the trigger conditions (CLI missing, user asked to install, another skill reports `command not found: specscore`).
 - [ ] Exit-code interpretation section maps `0` → success, non-zero → show stderr and stop.
 - [ ] Notes that re-running is safe (idempotent).
@@ -150,7 +150,7 @@ Strictly sequential. Each task is single-file, S-sized. No parallelism opportuni
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| `specscore.md/get-cli` URL moves / 404s | High — breaks the skill end-to-end | Keep the URL as the single source of truth. If it changes, the skill is a one-line edit; no logic duplication. |
+| `specscore.org/get-cli` URL moves / 404s | High — breaks the skill end-to-end | Keep the URL as the single source of truth. If it changes, the skill is a one-line edit; no logic duplication. |
 | `curl \| sh` triggers org-level security policy | Medium — some users will refuse to approve | The manual-curl fallback in the error message *is* the escape hatch; they can paste into their own terminal. Document in skill body. |
 | Windows users (no bash/curl natively) | Low–Medium — Q2 narrowed audience to humans on laptops, but that includes Windows | Call out in the skill body: Windows users should use WSL or follow the upstream `install.md` page. Do not block the PR on this. Track as follow-up. |
 | Claude Code plugin reload UX varies between versions | Low | Pin the minimum Claude Code version in `plugin.json` if testing reveals a floor; the README already notes v2.1.110 for transitive installs. |
